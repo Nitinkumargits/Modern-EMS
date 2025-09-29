@@ -46,6 +46,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { ScrollArea } from "@/components/ui/scroll-area";
+// eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function Administration() {
@@ -429,8 +430,8 @@ export default function Administration() {
         </Card>
       </motion.div>
 
-      <motion.div variants={itemVariants}>
-        <Card className="overflow-hidden md:col-span-2 lg:col-span-3">
+      <motion.div variants={itemVariants} className="col-span-full">
+        <Card className="overflow-hidden w-full">
           <CardHeader className="bg-muted/50">
             <CardTitle className="text-lg font-medium">System Status</CardTitle>
             <CardDescription>
@@ -438,7 +439,7 @@ export default function Administration() {
             </CardDescription>
           </CardHeader>
           <CardContent className="pt-4">
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="grid gap-6 grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
               <div className="space-y-1">
                 <div className="font-medium">System Load</div>
                 <div className="flex items-center gap-2">
@@ -468,6 +469,43 @@ export default function Administration() {
                   </Button>
                 </div>
               </div>
+
+              <div className="space-y-1">
+                <div className="font-medium">Memory Usage</div>
+                <div className="flex items-center gap-2">
+                  <Progress
+                    value={systemStats.memoryUsage || 45}
+                    className="h-2 flex-1"
+                  />
+                  <span className="text-sm text-muted-foreground">
+                    {systemStats.memoryUsage || 45}%
+                  </span>
+                </div>
+              </div>
+
+              <div className="space-y-1">
+                <div className="font-medium">CPU Usage</div>
+                <div className="flex items-center gap-2">
+                  <Progress
+                    value={systemStats.cpuUsage || 23}
+                    className="h-2 flex-1"
+                  />
+                  <span className="text-sm text-muted-foreground">
+                    {systemStats.cpuUsage || 23}%
+                  </span>
+                </div>
+              </div>
+
+              <div className="space-y-1">
+                <div className="font-medium">Database Status</div>
+                <div className="flex items-center gap-2">
+                  <Badge
+                    variant="default"
+                    className="bg-green-100 text-green-800">
+                    Online
+                  </Badge>
+                </div>
+              </div>
             </div>
 
             <Separator className="my-4" />
@@ -475,16 +513,16 @@ export default function Administration() {
             <div className="space-y-2">
               <h4 className="font-medium">Recent System Logs</h4>
               <div className="rounded-md border">
-                <div className="bg-muted/50 px-4 py-2 grid grid-cols-12 text-sm font-medium">
+                <div className="bg-muted/50 px-6 py-3 grid grid-cols-12 text-sm font-medium">
                   <div className="col-span-2">Type</div>
-                  <div className="col-span-2">User</div>
-                  <div className="col-span-5">Action</div>
+                  <div className="col-span-3">User</div>
+                  <div className="col-span-4">Action</div>
                   <div className="col-span-3">Timestamp</div>
                 </div>
                 {systemLogs.slice(0, 3).map((log) => (
                   <div
                     key={log.id}
-                    className="px-4 py-2 grid grid-cols-12 text-sm border-t">
+                    className="px-6 py-3 grid grid-cols-12 text-sm border-t">
                     <div className="col-span-2">
                       <Badge
                         variant={
@@ -494,8 +532,8 @@ export default function Administration() {
                         {log.type}
                       </Badge>
                     </div>
-                    <div className="col-span-2 truncate">{log.user}</div>
-                    <div className="col-span-5 truncate">{log.action}</div>
+                    <div className="col-span-3 truncate">{log.user}</div>
+                    <div className="col-span-4 truncate">{log.action}</div>
                     <div className="col-span-3 text-muted-foreground">
                       {log.timestamp}
                     </div>
@@ -848,6 +886,7 @@ export default function Administration() {
                 plugins: { title: "Plugins", icon: PlugZap },
                 security: { title: "Security", icon: Shield },
                 reports: { title: "Reports", icon: FileText },
+                // eslint-disable-next-line no-unused-vars
               }).map(([key, { title, icon: Icon }]) => (
                 <AccordionItem key={key} value={key}>
                   <AccordionTrigger
